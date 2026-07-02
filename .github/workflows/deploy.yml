@@ -1,0 +1,46 @@
+name: Deploy to GitHub Pages
+
+# Builds the wasm bundle with Trunk and publishes dist/ to gh-pages.
+# Publishing a post (adding content/posts/*.md and pushing) triggers a rebuild.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (wasm target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install Trunk
+        run: cargo install trunk --locked
+
+      - name: Set GitHub Pages base path
+        run: |
+          sed -i "s/REPLACE_WITH_REPO_NAME/${GITHUB_REPOSITORY#*/}/g" index.html
+
+      - name: Build
+        run: trunk build --release --public-url "/${GITHUB_REPOSITORY#*/}/"
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: app/dist

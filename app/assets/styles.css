@@ -1,0 +1,76 @@
+:root {
+  --bg: #fafafa;
+  --fg: #1a1a2e;
+  --muted: #6b7280;
+  --link: #2563eb;
+  --link-hover: #1d4ed8;
+  --code-bg: #1e1e2e;
+  --code-fg: #cdd6f4;
+  --border: #e5e7eb;
+  --quote-bg: #f1f5f9;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans SC", sans-serif;
+  line-height: 1.7;
+  color: var(--fg);
+  background: var(--bg);
+  margin: 0;
+}
+
+.blog-header,
+.blog-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list li {
+  margin: 0.75rem 0;
+}
+
+.post-list li span {
+  color: var(--muted);
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+code {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+blockquote {
+  border-left: 4px solid var(--link);
+  padding: 0.5rem 1rem;
+  margin: 1.5rem 0;
+  background: var(--quote-bg);
+}

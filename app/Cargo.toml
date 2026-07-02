@@ -1,0 +1,21 @@
+[package]
+name = "blog-site"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "blog_site"
+path = "src/lib.rs"
+
+[[bin]]
+name = "blog-site"
+path = "src/main.rs"
+
+[dependencies]
+# Pure Markdown parsing — used by the testable content pipeline (host + wasm).
+pulldown-cmark = { version = "0.12", default-features = false, features = ["html"] }
+
+# The Dioxus web (CSR) UI compiles only for the wasm32 target that trunk builds,
+# so host `cargo test` exercises the parsing/routing logic without the UI stack.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dioxus = { version = "0.6", features = ["web", "router"] }
